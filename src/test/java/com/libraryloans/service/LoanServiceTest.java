@@ -69,7 +69,7 @@ class LoanServiceTest {
         LoanResult result = loanService.processLoans(request);
 
         assertFalse(result.results().get(0).success());
-        assertEquals("Book is retired", result.results().get(0).message());
+        assertEquals("Book is retired and cannot be borrowed.", result.results().get(0).message());
         verify(loanRepository, never()).save(any());
     }
 }
