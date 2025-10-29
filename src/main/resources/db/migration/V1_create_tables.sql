@@ -1,0 +1,14 @@
+CREATE TABLE books (
+id BIGINT PRIMARY KEY,
+title VARCHAR(255) NOT NULL,
+status VARCHAR(20) NOT NULL
+);
+
+
+CREATE TABLE loans (
+id BIGINT PRIMARY KEY AUTO_INCREMENT,
+book_id BIGINT NOT NULL,
+start_date DATE NOT NULL,
+finish_date DATE NOT NULL,
+CONSTRAINT fk_loans_book FOREIGN KEY (book_id) REFERENCES books(id)
+);
